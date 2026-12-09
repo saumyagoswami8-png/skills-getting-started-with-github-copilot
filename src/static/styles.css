@@ -104,6 +104,14 @@ section h3 {
   margin: 5px 0;
 }
 
+.participants-list li:not(.no-participants)::before {
+  content: "•";
+  flex: 0 0 auto;
+  color: #3949ab;
+  font-size: 18px;
+  line-height: 30px;
+}
+
 .participant-email {
   flex: 1;
 }

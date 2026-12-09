@@ -20,12 +20,33 @@ document.addEventListener("DOMContentLoaded", () => {
         activityCard.className = "activity-card";
 
         const spotsLeft = details.max_participants - details.participants.length;
+        const participantItems = details.participants.length
+          ? details.participants.map((email) => `
+              <li>
+                <span class="participant-email">${email}</span>
+                <button
+                  type="button"
+                  class="delete-participant"
+                  data-email="${email}"
+                  data-activity="${name}"
+                  aria-label="Unregister ${email}"
+                  title="Unregister participant"
+                >&#128465;</button>
+              </li>
+            `).join("")
+          : "<li class=\"no-participants\">No participants yet</li>";
 
         activityCard.innerHTML = `
           <h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          <div class="participants-section">
+            <h5>Participants</h5>
+            <ul class="participants-list">
+              ${participantItems}
+            </ul>
+          </div>
         `;
 
         const participantsSection = document.createElement("div");
@@ -123,11 +144,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Handle participant removal
   activitiesList.addEventListener("click", async (event) => {
     const deleteButton = event.target.closest(".delete-participant");
     if (!deleteButton) return;
 
-    const { email, activity } = deleteButton.dataset;
+    const email = deleteButton.dataset.email;
+    const activity = deleteButton.dataset.activity;
 
     try {
       const response = await fetch(

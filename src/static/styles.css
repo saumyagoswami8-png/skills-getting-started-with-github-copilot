@@ -77,9 +77,9 @@ section h3 {
 .participants-section {
   margin-top: 12px;
   padding: 12px;
-  border-left: 4px solid #3949ab;
   border-radius: 4px;
   background-color: #eef3fb;
+  border-left: 4px solid #3949ab;
 }
 
 .participants-section h5 {
@@ -100,19 +100,19 @@ section h3 {
 .participants-list li {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
-  margin: 3px 0;
-}
-
-.participant-email {
-  flex: 1;
-  overflow-wrap: anywhere;
+  margin: 5px 0;
 }
 
 .participants-list .no-participants {
   list-style: none;
   color: #777;
   font-style: italic;
+}
+
+.participant-email {
+  overflow-wrap: anywhere;
 }
 
 .delete-participant {
@@ -123,8 +123,9 @@ section h3 {
   border-radius: 50%;
   background-color: transparent;
   color: #c62828;
-  font-size: 22px;
+  font-size: 16px;
   line-height: 30px;
+  text-align: center;
 }
 
 .delete-participant:hover {

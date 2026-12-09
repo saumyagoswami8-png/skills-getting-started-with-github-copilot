@@ -100,9 +100,16 @@ section h3 {
 .participants-list li {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  margin: 5px 0;
+  min-height: 34px;
+  margin: 4px 0;
+}
+
+.participants-list li:not(.no-participants)::before {
+  content: "•";
+  flex: 0 0 auto;
+  color: #3949ab;
+  font-size: 18px;
 }
 
 .participants-list .no-participants {
@@ -117,20 +124,26 @@ section h3 {
 
 .delete-participant {
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border-radius: 50%;
   background-color: transparent;
   color: #c62828;
-  font-size: 16px;
-  line-height: 30px;
+  font-size: 18px;
+  line-height: 34px;
   text-align: center;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .delete-participant:hover {
   background-color: #ffebee;
   color: #b71c1c;
+}
+
+.delete-participant:focus-visible {
+  outline: 2px solid #c62828;
+  outline-offset: 2px;
 }
 
 .form-group {
